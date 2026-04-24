@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>เศรษฐกิจตลาดเขียว — ส่วนที่ 2.4.5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Sarabun',sans-serif;background:#f0fdf4;color:#111827}
+input,select,button,textarea{font-family:inherit}
+
+/* ── HEADER ── */
+.hdr{background:linear-gradient(135deg,#052e16 0%,#0F6E56 60%,#1D9E75 100%);padding:24px 20px 20px;overflow:hidden;position:relative}
+.hdr-bg{position:absolute;border-radius:50%;background:rgba(255,255,255,0.05)}
+.hdr-inner{position:relative;display:flex;align-items:center;gap:12px}
+.hdr-icon{width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,0.15);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.hdr-sup{font-size:10px;color:rgba(255,255,255,0.6);letter-spacing:.12em;text-transform:uppercase}
+.hdr-title{font-size:20px;font-weight:800;color:#fff}
+.hdr-desc{position:relative;font-size:11px;color:rgba(255,255,255,0.65);margin-top:8px;line-height:1.6}
+
+/* ── INFO CARD ── */
+.info-card{background:#fff;border-radius:14px;border:1px solid #e5e7eb;overflow:hidden;margin-bottom:14px}
+.info-hdr{background:linear-gradient(135deg,#052e16,#0F6E56);padding:12px 16px;display:flex;align-items:center;gap:10px}
+.info-hdr-icon{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,0.22);display:flex;align-items:center;justify-content:center;font-size:13px;flex-shrink:0}
+.info-body{padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.info-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.info-field{display:flex;flex-direction:column;gap:4px}
+.info-field.full{grid-column:1/-1}
+.required-star{color:#dc2626;margin-left:2px}
+
+/* ── CONFIG BANNER ── */
+.cfg-banner{background:#fffbeb;border-left:4px solid #f59e0b;padding:12px 16px;margin:16px 14px;border-radius:0 8px 8px 0;font-size:12px;color:#78350f;line-height:1.7}
+.cfg-banner input{width:100%;margin-top:6px;padding:7px 10px;border-radius:6px;border:1.5px solid #f59e0b;font-size:12px;background:#fffef7;font-family:inherit}
+.cfg-banner input:focus{outline:none;border-color:#d97706}
+
+/* ── CONTENT ── */
+.content{padding:6px 14px;max-width:680px;margin:0 auto}
+
+/* ── CARD ── */
+.card{background:#fff;border-radius:14px;border:1px solid #e5e7eb;overflow:hidden;margin-bottom:14px}
+.card-hdr{background:linear-gradient(135deg,#0F6E56,#1D9E75);padding:12px 16px;display:flex;align-items:center;gap:10px}
+.step{width:26px;height:26px;border-radius:50%;background:rgba(255,255,255,0.22);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:700;color:#fff;flex-shrink:0}
+.card-title{font-size:13px;font-weight:700;color:#fff}
+.card-ref{font-size:10px;color:rgba(255,255,255,0.7);margin-top:1px}
+.card-body{padding:14px 16px}
+
+/* ── RADIO ── */
+.radio{display:flex;align-items:center;gap:10px;cursor:pointer;padding:7px 10px;border-radius:8px;border:1.5px solid #e5e7eb;margin-bottom:5px;transition:all .15s}
+.radio.on{background:#E1F5EE;border-color:#1D9E75}
+.dot{width:16px;height:16px;border-radius:50%;border:2px solid #d1d5db;background:#fff;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s}
+.dot.on{border-color:#1D9E75;background:#1D9E75}
+.dot-inner{width:6px;height:6px;border-radius:50%;background:#fff}
+.radio-lbl{font-size:12px;color:#374151}
+.radio-lbl.on{color:#0F6E56;font-weight:600}
+
+/* ── INPUTS ── */
+.lbl{font-size:10px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:#6b7280;margin-bottom:5px;margin-top:10px}
+.inp{width:100%;padding:8px 10px;border-radius:8px;border:1.5px solid #e5e7eb;font-size:12px;color:#111;outline:none}
+.inp:focus{border-color:#1D9E75}
+
+/* ── TABLE ── */
+.tbl-hdr{display:grid;grid-template-columns:1fr 75px 65px 90px 90px;gap:5px;margin-bottom:5px}
+.tbl-hdr span{font-size:9px;font-weight:700;color:#6b7280;letter-spacing:.06em;text-transform:uppercase}
+.tbl-row{display:grid;grid-template-columns:1fr 75px 65px 90px 90px;gap:5px;margin-bottom:7px;align-items:center}
+.tbl-row input,.tbl-row select{padding:7px 8px;border-radius:7px;border:1.5px solid #e5e7eb;font-size:11px;width:100%;outline:none}
+.tbl-row input:focus,.tbl-row select:focus{border-color:#1D9E75}
+.cost-box{margin-top:14px;padding:12px;background:#fffbeb;border-radius:10px;border:1.5px solid #fbbf24}
+.note-bar{font-size:11px;color:#374151;padding:8px 12px;background:#f0fdf4;border-left:3px solid #1D9E75;border-radius:0 6px 6px 0;margin-bottom:12px;line-height:1.5}
+
+/* ── BUTTONS ── */
+.calc-btn{width:100%;padding:15px;border-radius:12px;border:none;font-size:15px;font-weight:800;color:#fff;cursor:pointer;font-family:inherit;transition:all .2s}
+.calc-btn.ready{background:linear-gradient(135deg,#0F6E56,#1D9E75)}
+.calc-btn.disabled{background:#d1d5db;cursor:not-allowed}
+.save-btn{width:100%;margin-top:10px;padding:13px;border-radius:12px;border:2px solid #0F6E56;background:#fff;color:#0F6E56;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;display:flex;align-items:center;justify-content:center;gap:8px;transition:all .2s}
+.save-btn:hover{background:#E1F5EE}
+.save-btn:disabled{opacity:.5;cursor:not-allowed}
+.reset-btn{width:100%;margin-top:10px;padding:11px;border-radius:10px;border:1.5px solid #d1d5db;background:#fff;color:#374151;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+
+/* ── RESULTS ── */
+.seg-card{border-radius:14px;padding:18px 20px;margin-bottom:14px;overflow:hidden;position:relative}
+.seg-row{display:flex;align-items:center;gap:14px}
+.seg-letter{width:50px;height:50px;border-radius:12px;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:900;color:#fff;flex-shrink:0}
+.metrics-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.metric{background:#f9fafb;border-radius:12px;padding:12px 14px;border:1px solid #e5e7eb}
+.metric-lbl{font-size:10px;color:#6b7280;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:3px}
+.metric-val{font-size:24px;font-weight:800;line-height:1}
+.metric-unit{font-size:12px;font-weight:500;color:#6b7280;margin-left:3px}
+.metric-sub{font-size:10px;color:#9ca3af;margin-top:4px}
+.badge{display:inline-block;padding:3px 10px;border-radius:20px;font-size:11px;font-weight:700}
+.pcr-card{background:#fff;border-radius:14px;border:1px solid #e5e7eb;padding:14px 16px;margin-bottom:12px}
+.pcr-bar-bg{height:8px;background:#f3f4f6;border-radius:4px;overflow:hidden}
+.pcr-bar-fill{height:100%;border-radius:4px;transition:width .6s ease}
+.formula-box{background:#f0fdf4;border-radius:12px;border:1px solid #bbf7d0;padding:14px 16px;margin-bottom:12px}
+.ref-note{font-size:10px;color:#9ca3af;line-height:1.6;padding:0 4px}
+
+/* ── TOAST ── */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);padding:12px 24px;border-radius:10px;font-size:13px;font-weight:600;color:#fff;z-index:9999;transition:all .3s;pointer-events:none;text-align:center;max-width:320px}
+.toast.ok{background:#0F6E56}
+.toast.err{background:#A32D2D}
+.toast.hide{opacity:0;bottom:10px}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<div class="hdr">
+  <div class="hdr-bg" style="width:140px;height:140px;top:-50px;right:-40px"></div>
+  <div class="hdr-bg" style="width:80px;height:80px;bottom:-20px;left:60px"></div>
+  <div class="hdr-inner">
+    <div class="hdr-icon">🌿</div>
+    <div>
+      <div class="hdr-sup">ส่วนที่ 2.4.5 — โครงการสสส.</div>
+      <div class="hdr-title">เศรษฐกิจตลาดเขียว</div>
+    </div>
+  </div>
+  <div class="hdr-desc">กรอกข้อมูลเพื่อคำนวณ Net Margin · Price Competitiveness · Viability Index และบันทึกลง Google Sheets</div>
+</div>
+
+<!-- CONFIG BANNER -->
+<div class="cfg-banner" id="cfgBanner">
+  ⚙️ <strong>ตั้งค่าครั้งแรก:</strong> วาง Google Apps Script Web App URL ด้านล่าง แล้วกด Save URL
+  <div style="display:flex;gap:8px;margin-top:6px">
+    <input type="text" id="scriptUrl" placeholder="https://script.google.com/macros/s/.../exec" />
+    <button onclick="saveUrl()" style="padding:7px 14px;border-radius:6px;border:none;background:#d97706;color:#fff;font-weight:700;cursor:pointer;white-space:nowrap;font-family:inherit">Save URL</button>
+  </div>
+  <div id="urlStatus" style="margin-top:4px;font-size:11px"></div>
+</div>
+
+<div class="content" id="formArea"></div>
+<div class="toast hide" id="toast"></div>
+
+<script>
+// ─── CONFIG ────────────────────────────────────────────────────────────────
+let SHEET_URL = localStorage.getItem('gm_sheet_url') || '';
+const UNITS = ['กก.','ชิ้น','กล่อง','มัด','ขวด'];
+
+function saveUrl(){
+  const v = document.getElementById('scriptUrl').value.trim();
+  if(!v.startsWith('https://script.google.com')){
+    document.getElementById('urlStatus').textContent = '❌ URL ต้องขึ้นต้นด้วย https://script.google.com/macros/...';
+    return;
+  }
+  SHEET_URL = v;
+  localStorage.setItem('gm_sheet_url', v);
+  document.getElementById('urlStatus').textContent = '✅ บันทึก URL แล้ว พร้อมใช้งาน';
+  document.getElementById('cfgBanner').style.borderColor = '#1D9E75';
+}
+
+// โหลด URL ที่บันทึกไว้
+if(SHEET_URL){
+  document.getElementById('scriptUrl').value = SHEET_URL;
+  document.getElementById('urlStatus').textContent = '✅ URL พร้อมใช้งาน';
+  document.getElementById('cfgBanner').style.borderColor = '#1D9E75';
+}
+
+// ─── INFO STATE (ข้อมูลทั่วไป) ────────────────────────────────────────────
+let INFO = { fullname:'', market:'', tambon:'', amphoe:'', province:'' };
+
+// ─── DATA TABLES ──────────────────────────────────────────────────────────
+const TENURE  = [{l:'น้อยกว่า 6 เดือน',w:.5},{l:'6–12 เดือน',w:.6},{l:'1–3 ปี',w:.8},{l:'3–5 ปี',w:.9},{l:'มากกว่า 5 ปี',w:1.0}];
+const REVENUE = [{l:'น้อยกว่า 500',m:250},{l:'500–1,500',m:1000},{l:'1,501–3,000',m:2250},{l:'3,001–6,000',m:4500},{l:'มากกว่า 6,000',m:7000}];
+const SHARE   = [{l:'น้อยกว่า 10%',m:5},{l:'10–24%',m:17},{l:'25–49%',m:37},{l:'50–74%',m:62},{l:'75% ขึ้นไป',m:87}];
+const INCOME  = [{l:'เพิ่มขึ้นมาก (>20%)',s:2},{l:'เพิ่มขึ้นเล็กน้อย (5–20%)',s:1},{l:'เท่าเดิม',s:0},{l:'ลดลง',s:-1}];
+const COST    = [{l:'น้อยกว่า 200',m:100},{l:'200–500',m:350},{l:'501–1,000',m:750},{l:'1,001–2,000',m:1500},{l:'มากกว่า 2,000',m:2500}];
+
+// ─── STATE ─────────────────────────────────────────────────────────────────
+let S = {tenure:null,revenue:null,share:null,income:null,cost:null,revExact:''};
+let P = Array(5).fill(null).map(()=>({name:'',qty:'',unit:'กก.',cost:'',price:''}));
+let lastResults = null;
+let lastRowId   = null;
+
+// ─── CALCULATE ──────────────────────────────────────────────────────────────
+function calc(){
+  if(S.tenure===null||S.revenue===null||S.share===null||S.income===null||S.cost===null) return null;
+  const rev   = S.revExact && !isNaN(+S.revExact) ? +S.revExact : REVENUE[S.revenue].m;
+  const cost  = COST[S.cost].m;
+  const share = SHARE[S.share].m;
+  const NM    = rev - cost;
+  const NMpct = rev > 0 ? (NM/rev)*100 : 0;
+  const VI    = NMpct * (share/100) * TENURE[S.tenure].w;
+  const valid = P.filter(p=>p.cost&&p.price&&+p.cost>0&&+p.price>0);
+  const PCRs  = valid.map(p=>({name:p.name||'ไม่ระบุ',cost:+p.cost,price:+p.price,pcr:+p.price/+p.cost,margin:+p.price-+p.cost}));
+  const PCRavg = PCRs.length>0 ? PCRs.reduce((s,p)=>s+p.pcr,0)/PCRs.length : null;
+  const IES   = PCRavg!==null ? PCRavg * INCOME[S.income].s * (1+share/100) : null;
+  const hiVI  = VI>=15, hiIES = IES!==null&&IES>=1.2;
+  let grp=null,grpC=null,grpD=null;
+  if(IES!==null){
+    if(hiVI&&hiIES)       {grp='A';grpC='#0F6E56';grpD='ต้นแบบ';}
+    else if(hiVI&&!hiIES) {grp='B';grpC='#185FA5';grpD='ขยายตลาด';}
+    else if(!hiVI&&hiIES) {grp='C';grpC='#BA7517';grpD='ลดต้นทุน';}
+    else                   {grp='D';grpC='#A32D2D';grpD='สนับสนุนเข้ม';}
+  }
+  let nmS,nmC;
+  if(NMpct>=40){nmS='ยั่งยืน';nmC='#0F6E56';}
+  else if(NMpct>=20){nmS='เฝ้าระวัง';nmC='#BA7517';}
+  else{nmS='ต้องสนับสนุน';nmC='#A32D2D';}
+  return {NM,NMpct,VI,PCRs,PCRavg,IES,grp,grpC,grpD,nmS,nmC,revUsed:rev};
+}
+
+// ─── SAVE TO SHEET ──────────────────────────────────────────────────────────
+async function saveToSheet(r){
+  if(!SHEET_URL){
+    toast('กรุณาตั้งค่า Script URL ก่อน','err');
+    return;
+  }
+  const btn = document.getElementById('saveBtn');
+  btn.disabled = true;
+  btn.textContent = '⏳ กำลังบันทึก...';
+
+  const payload = {
+    respondent_name: INFO.fullname,
+    market_name:     INFO.market,
+    tambon:          INFO.tambon,
+    amphoe:          INFO.amphoe,
+    province:        INFO.province,
+    tenure_label:   TENURE[S.tenure].l,
+    tenure_weight:  TENURE[S.tenure].w,
+    revenue_range:  REVENUE[S.revenue].l,
+    revenue_mid:    REVENUE[S.revenue].m,
+    revenue_exact:  S.revExact,
+    share_range:    SHARE[S.share].l,
+    share_mid:      SHARE[S.share].m,
+    income_label:   INCOME[S.income].l,
+    income_score:   INCOME[S.income].s,
+    cost_range:     COST[S.cost].l,
+    cost_mid:       COST[S.cost].m,
+    products: P.filter(p=>p.name||p.cost||p.price).map(p=>({
+      name:p.name, cost:p.cost, price:p.price,
+      pcr: p.cost&&p.price&&+p.cost>0 ? (+p.price/+p.cost).toFixed(3) : ''
+    })),
+    results: {
+      NM:r.NM.toFixed(1), NMpct:r.NMpct.toFixed(1), nmStatus:r.nmS,
+      VI:r.VI.toFixed(2),
+      PCRavg: r.PCRavg ? r.PCRavg.toFixed(3) : null,
+      IES: r.IES ? r.IES.toFixed(3) : null,
+      grp:r.grp, grpD:r.grpD, revUsed:r.revUsed,
+    }
+  };
+
+  try {
+    // ใช้ no-cors mode เพราะ Apps Script redirect ก่อน return JSON
+    const resp = await fetch(SHEET_URL, {
+      method:'POST',
+      body: JSON.stringify(payload),
+    });
+    const text = await resp.text();
+    let json = {};
+    try { json = JSON.parse(text); } catch(e){}
+
+    if(json.ok || resp.ok){
+      lastRowId = json.id || '—';
+      toast(`✅ บันทึกแล้ว รหัส: ${lastRowId}`,'ok');
+      btn.textContent = `✅ บันทึกแล้ว (${lastRowId})`;
+    } else {
+      throw new Error(json.error || 'Unknown error');
+    }
+  } catch(err){
+    // Apps Script อาจ return CORS error แต่บันทึกสำเร็จ — ตรวจ Sheet เอง
+    toast('⚠️ ส่งข้อมูลแล้ว กรุณาตรวจสอบใน Google Sheet','ok');
+    btn.textContent = '⚠️ ตรวจสอบ Sheet';
+    btn.disabled = false;
+  }
+}
+
+// ─── TOAST ─────────────────────────────────────────────────────────────────
+function toast(msg, type='ok'){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.className = `toast ${type}`;
+  setTimeout(()=>{ el.className = 'toast hide'; }, 4000);
+}
+
+// ─── DOM HELPERS ───────────────────────────────────────────────────────────
+function radioGroup(opts, val, onChange){
+  const wrap = document.createElement('div');
+  opts.forEach((o,i)=>{
+    const row = document.createElement('div');
+    row.className = 'radio'+(val===i?' on':'');
+    row.innerHTML = `<div class="dot${val===i?' on':''}">${val===i?'<div class="dot-inner"></div>':''}</div>
+      <span class="radio-lbl${val===i?' on':''}">${o.l||o.label}</span>`;
+    row.onclick = ()=>{ onChange(i); render(); };
+    wrap.appendChild(row);
+  });
+  return wrap;
+}
+
+function card(step, title, ref, bodyFn){
+  const c = document.createElement('div'); c.className='card';
+  c.innerHTML=`<div class="card-hdr">
+    <div class="step">${step}</div>
+    <div><div class="card-title">${title}</div><div class="card-ref">${ref}</div></div>
+  </div>`;
+  const b=document.createElement('div'); b.className='card-body';
+  bodyFn(b); c.appendChild(b); return c;
+}
+
+// ─── RENDER ────────────────────────────────────────────────────────────────
+function render(){
+  const root = document.getElementById('formArea');
+  root.innerHTML = '';
+
+  // ── ข้อมูลทั่วไป ──
+  const infoCard = document.createElement('div');
+  infoCard.className = 'info-card';
+  infoCard.innerHTML = `
+    <div class="info-hdr">
+      <div class="info-hdr-icon">📋</div>
+      <div>
+        <div class="card-title">ข้อมูลทั่วไป</div>
+        <div class="card-ref">อ้างอิงจากส่วนที่ 1 ของแบบสำรวจ</div>
+      </div>
+    </div>
+    <div class="info-body">
+      <div class="info-field full">
+        <label class="lbl" style="margin:0">ชื่อ-นามสกุลผู้กรอกข้อมูล<span class="required-star">*</span></label>
+        <input class="inp" id="inf_fullname" type="text" placeholder="เช่น นายสมชาย ใจดี" value="${INFO.fullname}" />
+      </div>
+      <div class="info-field full">
+        <label class="lbl" style="margin:0">ชื่อตลาดเขียว<span class="required-star">*</span></label>
+        <input class="inp" id="inf_market" type="text" placeholder="เช่น ตลาดเขียวบ้านสวน" value="${INFO.market}" />
+      </div>
+      <div class="info-row">
+        <div class="info-field">
+          <label class="lbl" style="margin:0">ตำบล</label>
+          <input class="inp" id="inf_tambon" type="text" placeholder="ตำบล..." value="${INFO.tambon}" />
+        </div>
+        <div class="info-field">
+          <label class="lbl" style="margin:0">อำเภอ</label>
+          <input class="inp" id="inf_amphoe" type="text" placeholder="อำเภอ..." value="${INFO.amphoe}" />
+        </div>
+      </div>
+      <div class="info-field">
+        <label class="lbl" style="margin:0">จังหวัด</label>
+        <input class="inp" id="inf_province" type="text" placeholder="จังหวัด..." value="${INFO.province}" />
+      </div>
+    </div>`;
+  // sync INFO state on blur (not oninput to avoid re-render loop)
+  ['fullname','market','tambon','amphoe','province'].forEach(k=>{
+    const el = infoCard.querySelector('#inf_'+k);
+    if(el) el.addEventListener('change', e=>{ INFO[k]=e.target.value; });
+  });
+  root.appendChild(infoCard);
+
+  // ก1
+  root.appendChild(card('ก1','ระยะเวลาที่จำหน่ายในตลาดเขียว','USDA AMS (2021)',b=>{
+    b.appendChild(radioGroup(TENURE, S.tenure, v=>{S.tenure=v;}));
+  }));
+
+  // ก2
+  root.appendChild(card('ก2','รายได้เฉลี่ยต่อครั้งที่มาขาย (บาท/ครั้ง)','Thilmany et al. (2021)',b=>{
+    b.appendChild(radioGroup(REVENUE, S.revenue, v=>{S.revenue=v;}));
+    const lbl=document.createElement('div'); lbl.className='lbl'; lbl.style.marginTop='10px';
+    lbl.textContent='ถ้าทราบตัวเลขจริง ระบุ (บาท)'; b.appendChild(lbl);
+    const inp=document.createElement('input'); inp.className='inp'; inp.type='number'; inp.placeholder='เช่น 2800'; inp.value=S.revExact;
+    inp.oninput=e=>{S.revExact=e.target.value;}; b.appendChild(inp);
+  }));
+
+  // ก3
+  root.appendChild(card('ก3','รายได้จากตลาดเขียว (% ของรายได้ทั้งหมด)','Low & Vogel (2011) USDA ERS',b=>{
+    b.appendChild(radioGroup(SHARE, S.share, v=>{S.share=v;}));
+  }));
+
+  // ก4
+  root.appendChild(card('ก4','รายได้รวมเปลี่ยนแปลงหลังเข้าร่วมตลาดเขียว','Brown & Miller (2008)',b=>{
+    b.appendChild(radioGroup(INCOME, S.income, v=>{S.income=v;}));
+  }));
+
+  // ข
+  root.appendChild(card('ข','ต้นทุนและราคาขายรายสินค้า (สูงสุด 5 รายการ)','สศก. (2566); FAO Farm Analysis Tool (2019)',b=>{
+    const note=document.createElement('div'); note.className='note-bar';
+    note.textContent='กรอกเฉพาะสินค้าที่นำมาขาย · ต้นทุนรวม = วัตถุดิบ + แรงงาน + บรรจุภัณฑ์ + ขนส่ง';
+    b.appendChild(note);
+    const hdr=document.createElement('div'); hdr.className='tbl-hdr';
+    ['ชนิดสินค้า','ปริมาณ','หน่วย','ต้นทุน (บ./หน่วย)','ราคาขาย (บ./หน่วย)'].forEach(h=>{
+      const s=document.createElement('span'); s.textContent=h; hdr.appendChild(s);
+    });
+    b.appendChild(hdr);
+    P.forEach((p,i)=>{
+      const row=document.createElement('div'); row.className='tbl-row';
+      const nm=document.createElement('input'); nm.placeholder=`สินค้า ${i+1}`; nm.value=p.name; nm.oninput=e=>{P[i].name=e.target.value;};
+      const qty=document.createElement('input'); qty.type='number'; qty.placeholder='0'; qty.value=p.qty; qty.style.textAlign='center'; qty.oninput=e=>{P[i].qty=e.target.value;};
+      const unit=document.createElement('select'); UNITS.forEach(u=>{const o=document.createElement('option');o.textContent=u;o.selected=u===p.unit;unit.appendChild(o);}); unit.onchange=e=>{P[i].unit=e.target.value;};
+      const cost=document.createElement('input'); cost.type='number'; cost.placeholder='0'; cost.value=p.cost; cost.style.textAlign='right'; cost.oninput=e=>{P[i].cost=e.target.value;};
+      const price=document.createElement('input'); price.type='number'; price.placeholder='0'; price.value=p.price; price.style.textAlign='right';
+      const setPriceBorder=()=>{const v=+price.value,c=+P[i].cost; price.style.borderColor=v>0&&c>0?(v>=c?'#1D9E75':'#dc2626'):'#e5e7eb';};
+      price.oninput=e=>{P[i].price=e.target.value; setPriceBorder();}; setPriceBorder();
+      [nm,qty,unit,cost,price].forEach(el=>row.appendChild(el));
+      b.appendChild(row);
+    });
+    const cb=document.createElement('div'); cb.className='cost-box';
+    const cl=document.createElement('div'); cl.className='lbl'; cl.style.marginTop='0';
+    cl.textContent='ค่าใช้จ่ายรวมต่อครั้งที่มาขาย (ค่าเดินทาง + ค่าแผง + ค่าจ้าง)';
+    cb.appendChild(cl); cb.appendChild(radioGroup(COST, S.cost, v=>{S.cost=v;}));
+    b.appendChild(cb);
+  }));
+
+  // Calc button
+  const infoReady = INFO.fullname.trim()!=='' && INFO.market.trim()!=='';
+  const ready = infoReady && S.tenure!==null&&S.revenue!==null&&S.share!==null&&S.income!==null&&S.cost!==null;
+  const btn = document.createElement('button');
+  btn.className = 'calc-btn '+(ready?'ready':'disabled');
+  btn.textContent = !infoReady ? 'กรุณากรอกชื่อผู้กรอกและชื่อตลาด' : ready ? 'คำนวณผล →' : 'กรุณากรอกข้อมูลให้ครบทุกช่อง';
+  btn.disabled = !ready;
+  btn.onclick = ()=>{
+    const r = calc(); if(!r) return;
+    lastResults = r;
+    const resDiv = document.createElement('div');
+    renderResults(resDiv, r);
+    root.appendChild(resDiv);
+    btn.style.display='none';
+    setTimeout(()=>resDiv.scrollIntoView({behavior:'smooth',block:'start'}),100);
+  };
+  root.appendChild(btn);
+}
+
+// ─── RENDER RESULTS ────────────────────────────────────────────────────────
+function renderResults(container, r){
+  // ── Info Summary ──
+  const infoSum = document.createElement('div');
+  infoSum.style.cssText = 'background:#f0fdf4;border-radius:10px;padding:10px 14px;margin-top:16px;margin-bottom:10px;border:1px solid #bbf7d0;font-size:12px;color:#374151;line-height:1.8';
+  infoSum.innerHTML = `<span style="font-weight:700;color:#0F6E56">📋 ข้อมูลผู้กรอก</span><br>
+    ${INFO.fullname ? '<span style="color:#6b7280">ชื่อ:</span> '+INFO.fullname+'<br>' : ''}
+    ${INFO.market   ? '<span style="color:#6b7280">ตลาด:</span> '+INFO.market : ''}
+    ${INFO.tambon||INFO.amphoe||INFO.province ? ' · '+[INFO.tambon,INFO.amphoe,INFO.province].filter(Boolean).join(' ') : ''}`;
+  container.appendChild(infoSum);
+
+  // Segment
+  if(r.grp){
+    const seg=document.createElement('div'); seg.className='seg-card'; seg.style.background=r.grpC; seg.style.marginTop='16px';
+    seg.innerHTML=`<div style="font-size:10px;color:rgba(255,255,255,0.7);letter-spacing:.1em;text-transform:uppercase;margin-bottom:6px">กลุ่มผู้ค้า (Vendor Segment)</div>
+      <div class="seg-row">
+        <div class="seg-letter">${r.grp}</div>
+        <div>
+          <div style="font-size:20px;font-weight:800;color:#fff">กลุ่ม ${r.grp} — ${r.grpD}</div>
+          <div style="font-size:11px;color:rgba(255,255,255,0.82);margin-top:3px">${getGroupAction(r.grp)}</div>
+        </div>
+      </div>`;
+    container.appendChild(seg);
+  }
+
+  // Metrics
+  const mg=document.createElement('div'); mg.className='metrics-grid'; mg.style.marginTop='14px';
+  const nc=r.NM>=0?'#0F6E56':'#dc2626';
+  mg.innerHTML=`
+    <div class="metric">
+      <div class="metric-lbl">Net Margin ต่อครั้ง</div>
+      <div class="metric-val" style="color:${nc}">${r.NM>=0?'+':''}${Math.round(r.NM)}<span class="metric-unit">บาท</span></div>
+    </div>
+    <div class="metric">
+      <div class="metric-lbl">NM% · สถานะ</div>
+      <div class="metric-val" style="color:${r.nmC}">${r.NMpct.toFixed(1)}<span class="metric-unit">%</span></div>
+      <div style="margin-top:5px"><span class="badge" style="background:${r.nmC};color:#fff">${r.nmS}</span></div>
+    </div>
+    <div class="metric">
+      <div class="metric-lbl">Viability Index (VI)</div>
+      <div class="metric-val" style="color:${r.VI>=15?'#0F6E56':r.VI>=8?'#BA7517':'#A32D2D'}">${r.VI.toFixed(1)}<span class="metric-unit">/ 40</span></div>
+      <div class="metric-sub">${r.VI>=15?'ยั่งยืน':r.VI>=8?'ปานกลาง':'เปราะบาง'}</div>
+    </div>
+    <div class="metric">
+      <div class="metric-lbl">Income Effect Score</div>
+      ${r.IES!==null
+        ?`<div class="metric-val" style="color:${r.IES>=1.2?'#0F6E56':r.IES>=0?'#BA7517':'#A32D2D'}">${r.IES.toFixed(2)}</div>
+          <div class="metric-sub">${r.IES>=1.2?'ผลบวกชัดเจน':r.IES>=0?'ผลบวกน้อย':'ผลลบ'}</div>`
+        :`<div style="font-size:11px;color:#9ca3af;margin-top:8px">กรอกตาราง ข เพื่อคำนวณ</div>`}
+    </div>`;
+  container.appendChild(mg);
+
+  // PCR
+  if(r.PCRs.length>0){
+    const pc=document.createElement('div'); pc.className='pcr-card';
+    pc.innerHTML=`<div style="font-size:12px;font-weight:700;color:#0F6E56;margin-bottom:3px">PCR รายสินค้า</div>
+      <div style="font-size:10px;color:#6b7280;margin-bottom:10px">ราคาขาย ÷ ต้นทุน · เส้นฐาน 1.0 = คุ้มทุน</div>`;
+    r.PCRs.forEach(p=>{
+      const pct=Math.min(Math.max(p.pcr*50,0),100);
+      const c=p.pcr>=1?'#0F6E56':'#A32D2D';
+      const item=document.createElement('div'); item.style.marginBottom='10px';
+      item.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:3px">
+        <span style="font-size:12px;color:#374151;font-weight:500">${p.name}</span>
+        <div style="display:flex;gap:8px;align-items:center">
+          <span style="font-size:10px;color:#6b7280">กำไร/หน่วย: ${p.margin>=0?'+':''}${Math.round(p.margin)} บ.</span>
+          <span class="badge" style="background:${c};color:#fff">PCR ${p.pcr.toFixed(2)}</span>
+        </div></div>
+        <div class="pcr-bar-bg"><div class="pcr-bar-fill" style="width:${pct}%;background:${c}"></div></div>
+        <div style="display:flex;justify-content:space-between;font-size:9px;color:#9ca3af;margin-top:2px"><span>0</span><span>เส้นฐาน 1.0</span><span>2.0+</span></div>`;
+      pc.appendChild(item);
+    });
+    if(r.PCRavg!==null){
+      const avg=document.createElement('div');
+      avg.style.cssText='margin-top:8px;padding-top:8px;border-top:1px solid #f3f4f6;display:flex;justify-content:space-between;align-items:center';
+      avg.innerHTML=`<span style="font-size:11px;color:#6b7280">PCR เฉลี่ย</span>
+        <span class="badge" style="background:${r.PCRavg>=1?'#0F6E56':'#A32D2D'};color:#fff">${r.PCRavg.toFixed(2)}</span>`;
+      pc.appendChild(avg);
+    }
+    container.appendChild(pc);
+  }
+
+  // Formula
+  const fb=document.createElement('div'); fb.className='formula-box';
+  fb.innerHTML=`<div style="font-size:11px;font-weight:700;color:#0F6E56;margin-bottom:8px">การคำนวณโดยละเอียด</div>`;
+  const frows=[
+    ['NM',`${Math.round(r.revUsed)} − ${COST[S.cost].m} = ${Math.round(r.NM)} บาท`],
+    ['NM%',`${Math.round(r.NM)} ÷ ${Math.round(r.revUsed)} × 100 = ${r.NMpct.toFixed(1)}%`],
+    ['VI',`${r.NMpct.toFixed(1)} × (${SHARE[S.share].m}÷100) × ${TENURE[S.tenure].w} = ${r.VI.toFixed(2)}`],
+  ];
+  if(r.IES!==null) frows.push(['IES',`${r.PCRavg.toFixed(2)} × ${INCOME[S.income].s} × (1+${SHARE[S.share].m}/100) = ${r.IES.toFixed(2)}`]);
+  frows.forEach(([k,v])=>{
+    const row=document.createElement('div');
+    row.style.cssText='display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:5px;gap:8px';
+    row.innerHTML=`<span style="font-size:11px;font-weight:700;color:#0F6E56;min-width:32px">${k}</span>
+      <span style="font-size:11px;color:#374151;text-align:right;font-family:monospace;flex:1">${v}</span>`;
+    fb.appendChild(row);
+  });
+  container.appendChild(fb);
+
+  // ── SAVE BUTTON ──
+  const saveWrap = document.createElement('div');
+  saveWrap.style.cssText = 'margin-top:4px';
+  saveWrap.innerHTML = `
+    <button class="save-btn" id="saveBtn" onclick="saveToSheet(lastResults)">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#0F6E56" stroke-width="2.5" stroke-linecap="round"><path d="M19 21H5a2 2 0 01-2-2V5a2 2 0 012-2h11l5 5v11a2 2 0 01-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+      บันทึกลง Google Sheets
+    </button>`;
+  container.appendChild(saveWrap);
+
+  // Ref + Reset
+  const ref=document.createElement('div'); ref.className='ref-note'; ref.style.marginTop='12px';
+  ref.textContent='อ้างอิง: IFOAM (2022) · USDA AMS (2021) · Low & Vogel (2011) · Brown & Miller (2008) · FAO Farm Analysis Tool (2019) · สศก. (2566)';
+  container.appendChild(ref);
+
+  const rst=document.createElement('button'); rst.className='reset-btn'; rst.textContent='เริ่มใหม่';
+  rst.onclick=()=>{S={tenure:null,revenue:null,share:null,income:null,cost:null,revExact:''}; P=Array(5).fill(null).map(()=>({name:'',qty:'',unit:'กก.',cost:'',price:''})); INFO={fullname:'',market:'',tambon:'',amphoe:'',province:''}; lastResults=null; render(); window.scrollTo({top:0,behavior:'smooth'});};
+  container.appendChild(rst);
+}
+
+function getGroupAction(g){
+  return {
+    A:'ผู้ค้ากำไรดีและรายได้เพิ่ม เหมาะเป็นต้นแบบขยายผล',
+    B:'กำไรดีแต่ผลต่อรายได้รวมน้อย — สนับสนุนด้านการตลาดและช่องทางใหม่',
+    C:'รายได้เพิ่มแต่ต้นทุนสูง — สนับสนุนเมล็ดพันธุ์ ขนส่งร่วม บรรจุภัณฑ์',
+    D:'ยังไม่คุ้มทุน ต้องการการสนับสนุนหลายด้านพร้อมกัน',
+  }[g]||'';
+}
+
+// ── START ──
+render();
+</script>
+</body>
+</html>
